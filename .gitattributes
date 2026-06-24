@@ -1,0 +1,12 @@
+# Wymuszaj LF na wszystkich platformach
+* text=auto eol=lf
+
+# Binarne — bez konwersji
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
