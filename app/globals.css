@@ -1,26 +1,135 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* fonts */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* shadcn standard mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Terrai custom tokens */
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-border-2: var(--border-2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* shadcn tokens — Terrai dark theme */
+  --background: #07090a;
+  --foreground: #f0ebe2;
+  --card: #0f1611;
+  --card-foreground: #f0ebe2;
+  --popover: #0c1210;
+  --popover-foreground: #f0ebe2;
+  --primary: #d4983e;
+  --primary-foreground: #07090a;
+  --secondary: #111a13;
+  --secondary-foreground: #f0ebe2;
+  --muted: #111a13;
+  --muted-foreground: #7a8c80;
+  --accent: #2d5c38;
+  --accent-foreground: #f0ebe2;
+  --destructive: #9a4840;
+  --border: #151e16;
+  --input: #1e2c20;
+  --ring: #d4983e;
+  --radius: 0.625rem;
+  --sidebar: #0c1210;
+  --sidebar-foreground: #f0ebe2;
+  --sidebar-primary: #d4983e;
+  --sidebar-primary-foreground: #07090a;
+  --sidebar-accent: #111a13;
+  --sidebar-accent-foreground: #f0ebe2;
+  --sidebar-border: #151e16;
+  --sidebar-ring: #d4983e;
+  --chart-1: #d4983e;
+  --chart-2: #3d7a52;
+  --chart-3: #7a8c80;
+  --chart-4: #c08030;
+  --chart-5: #9a4840;
+
+  /* Terrai custom tokens (no shadcn equivalent) */
+  --surface: #0c1210;
+  --elevated: #111a13;
+  --gold: #d4983e;
+  --gold-2: #eab058;
+  --text-2: #7a8c80;
+  --text-3: #3e5040;
+  --border-2: #1e2c20;
+  --ok: #3d7a52;
+  --warn: #c08030;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px var(--background),
+      0 0 0 5px var(--gold);
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
 }
