@@ -7,7 +7,7 @@ import { HeroTrust } from './hero-trust'
 import { HeroSummary } from './hero-summary'
 
 export const Hero = () => (
-  <section id="hero" aria-labelledby="hero-heading" className="py-36">
+  <section id="hero" aria-labelledby="hero-heading" className="pt-36 pb-36 lg:pb-24">
     <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
       <div className="grid items-center gap-8 sm:gap-18 grid-cols-1 lg:grid-cols-[1fr_480px]">
         <div className="flex flex-col">
