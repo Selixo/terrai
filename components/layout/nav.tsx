@@ -27,7 +27,7 @@ const NavLinks = ({ activeId, onSelect }: { activeId: string; onSelect?: () => v
             isActive ? 'text-foreground' : 'text-muted-foreground'
           )}
         >
-          {isActive && <span className="size-1 rounded-full bg-gold" aria-hidden="true" />}
+          {isActive && <span className="size-1 rounded-full bg-brand" aria-hidden="true" />}
           {label}
         </Link>
       </li>
@@ -57,7 +57,7 @@ export const Nav = () => {
         aria-label="Główna nawigacja"
         className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur-lg"
       >
-        <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-6 md:px-12">
+        <div className="mx-auto flex h-19 w-full max-w-[1200px] items-center justify-between px-6 md:px-12">
           <Logo />
 
           <ul className="hidden list-none items-center gap-8 md:flex" role="list">

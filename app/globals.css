@@ -46,14 +46,14 @@
 
   /* Terrai custom tokens */
   --color-surface: var(--surface);
-  --color-elevated: var(--elevated);
-  --color-gold: var(--gold);
-  --color-gold-2: var(--gold-2);
-  --color-text-2: var(--text-2);
-  --color-text-3: var(--text-3);
-  --color-border-2: var(--border-2);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
+  --color-raised: var(--raised);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-faint: var(--faint);
+  --color-border-dim: var(--border-dim);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -77,7 +77,7 @@
   --secondary: #111a13;
   --secondary-foreground: #f0ebe2;
   --muted: #111a13;
-  --muted-foreground: #7a8c80;
+  --muted-foreground: #8a7e72;
   --accent: #2d5c38;
   --accent-foreground: #f0ebe2;
   --destructive: #9a4840;
@@ -99,16 +99,16 @@
   --chart-4: #c08030;
   --chart-5: #9a4840;
 
-  /* Terrai custom tokens (no shadcn equivalent) */
+  /* Terrai custom tokens */
   --surface: #0c1210;
-  --elevated: #111a13;
-  --gold: #d4983e;
-  --gold-2: #eab058;
-  --text-2: #7a8c80;
-  --text-3: #3e5040;
-  --border-2: #1e2c20;
-  --ok: #3d7a52;
-  --warn: #c08030;
+  --raised: #111a13;
+  --brand: #d4983e;
+  --brand-light: #eab058;
+  --faint: #8f857e;
+  --border-dim: #1e2c20;
+  --success: #649575;
+  --warning: #c08030;
+  --error: #ae6d66;
 }
 
 @layer base {
@@ -120,8 +120,35 @@
     outline: none;
     box-shadow:
       0 0 0 3px var(--background),
-      0 0 0 5px var(--gold);
+      0 0 0 5px var(--brand);
     border-radius: 2px;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -131,5 +158,9 @@
       linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 44px 44px;
+  }
+
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
   }
 }

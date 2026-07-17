@@ -10,4 +10,9 @@ export const NAV_AUTH = {
   cta: '#hero',
 } as const
 
+export const APP_ROUTES = {
+  HOME: '/',
+  MAP: '/map',
+}
+
 export type NavLink = (typeof NAV_LINKS)[number]
